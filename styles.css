@@ -288,20 +288,66 @@ main{
 
 }
 
+.status {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 90px;
+    border-radius: 30px;
+    align-items: start;
+    margin-top: 90px;
+    margin-left: 100px;
+}
+
 .activity {
-    grid-column: 1;
+    background-color: var(--cream);
+    border: 1.5px solid var(--forest);
+    border-radius: 30px;
+    aspect-ratio: 2/1;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: -25px 20px 0 var(--forest);
+    padding: 25px 30px;
 }
 
 .activity h2 {
     font-family: var(--font-heading);
+    font-size: 35px;
+   text-align: center;
+    color: var(--cream);
+     -webkit-text-stroke: 15px var(--forest);
+     paint-order: stroke fill;
 }
 
-.device-status {
-    grid-column: 2;
+.activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
+
+.device-status{
+    background-color: var(--cream);
+    border: 1.5px solid var(--forest);
+    border-radius: 30px;
+    aspect-ratio: 1/1;
+    max-width: 500px;
+    width: 100%;
+}
+
+.device-info {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
 
 .device-status h2 {
     font-family: var(--font-heading);
+    font-size: 45px;
+    text-align: center;
+    color: var(--cream);
+    -webkit-text-stroke: 15px var(--forest);
+    paint-order: stroke fill;
+
 }
 
 .watering-options {
@@ -367,7 +413,9 @@ main{
 
 .watering-options legend{
     font-family: var(--font-body);
+    width: 100%;
     text-align: center;
     font-size: 20px;
     padding-bottom: 20px;
 }
+
