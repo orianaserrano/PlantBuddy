@@ -3,7 +3,11 @@ const APIurl = "http://10.0.0.215/moisture";
 async function getMoistureData(){
     const response = await fetch(APIurl);
     const data = await response.json();
-    console.log(data);
+    document.getElementById("connection-status").textContent = "Connected";
+    document.getElementById("connection-icon").src = "images/connection_status.png";
+    document.getElementById("wifi-status").textContent = "Online";
+    document.getElementById("last-reading").textContent = new Date().toLocaleTimeString();
+
 
     document.getElementById("moisture-value").textContent = data.moisture + "%";
 
