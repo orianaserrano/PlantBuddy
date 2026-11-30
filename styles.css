@@ -347,12 +347,40 @@ main{
     aspect-ratio: 1/1;
     max-width: 500px;
     width: 100%;
+
+}
+
+.device-status img{
+     width: 50%;
+     height: auto;
+
+}
+.device-info li img {
+    width: 15px;
+    height: 15px;
 }
 
 .device-info {
     list-style: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+}
+
+.device-info li{
+    background-color: #D5EC89;
+    border: 1px solid var(--forest);
+    border-radius: 50px;
+    padding: 12px 15px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
 }
 
 
@@ -364,6 +392,14 @@ main{
     -webkit-text-stroke: 15px var(--forest);
     paint-order: stroke fill;
 
+}
+
+.device-content{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
 }
 
 .watering-options {
