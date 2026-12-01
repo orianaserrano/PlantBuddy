@@ -1,8 +1,14 @@
 const APIurl = "http://10.0.0.215/moisture";
 
 async function getMoistureData(){
-    const response = await fetch(APIurl);
-    const data = await response.json();
+
+    try{
+        const response = await fetch(APIurl, {
+        signal: AbortSignal.timeout(10000)
+        });
+        const data = await response.json();
+    
+    
     document.getElementById("connection-status").textContent = "Connected";
     document.getElementById("connection-icon").src = "images/connection_status.png";
     document.getElementById("wifi-status").textContent = "Online";
@@ -18,7 +24,16 @@ async function getMoistureData(){
 } else {
     document.getElementById("moisture-status").textContent = "I'm a little too wet!";
 }
-}
+}catch(error){
+    console.log("Connection failed:", error);
+    document.getElementById("connection-status").textContent = "Disconnected";
+    document.getElementById("connection-icon").src = "images/Disconnected_Status.png";
+    document.getElementById("wifi-status").textContent = "Offline";
+    document.getElementById("last-reading").textContent = "No readings yet";
+    document.getElementById("moisture-value").textContent = "--%";
+    document.getElementById("moisture-status").textContent = "Sensor unavailable";
 
+}
+}
 getMoistureData();
-setInterval(getMoistureData, 2000);
+setInterval(getMoistureData, 12000);
