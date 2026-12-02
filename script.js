@@ -31,6 +31,14 @@ const moistureChart = new Chart(ctx, {
             y: {
                 min: 0,
                 max: 100,
+                title: {
+            display: true,
+            text: "Soil Moisture (%)",
+            color: "#103D27",
+            font: {
+                family: "DM Mono"
+            }
+        },
                 ticks: {
                     color: "#103D27",
                     font: {
@@ -39,6 +47,14 @@ const moistureChart = new Chart(ctx, {
                 }
             },
             x: {
+                title: {
+                display: true,
+                text: "Time",
+                color: "#103D27",
+                font: {
+                family: "DM Mono"
+        }
+},
                 ticks: {
                     color: "#103D27",
                     font: {
