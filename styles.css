@@ -33,7 +33,7 @@ body {
     width: 130px;
     max-width: 100%;
     height: auto;
-    margin: auto auto 0;
+    margin: 300px auto 0;
 }
 
 header {
@@ -46,7 +46,7 @@ header {
 }
 
 header h1{
-    font-size: 2.5em;
+    font-size: 2.2em;
     color: var(--ink);
     font-family: var(--font-heading);
 
@@ -66,9 +66,17 @@ header nav a {
     color: var(--ink);
 }
 
+nav a:hover {
+    color: var(--forest);
+    text-decoration: wavy underline;
+    text-underline-offset: 4px;
+
+
+}
+
 .plant-selector {
-    grid-row: 1 / 3;
-     align-self: stretch;
+    grid-row: 1/3;
+    align-self: start;
      display: flex;
     flex-direction: column;
     background-color: var(--forest);
@@ -104,10 +112,12 @@ header nav a {
     cursor: pointer;
     border-radius: 30px;
     font-family: var(--font-accent);
+    transition: background-color 0.3s ease, color 0.3s ease;
 
 }
 
-.plant-list button:hover {
+.plant-list button:hover,
+.plant-list button.active {
     background-color: var(--citrus);
     color: var(--ink);
 }
@@ -134,7 +144,7 @@ main{
 
 .plant-image{
     display: block;
-    width: 400px;
+    width: 450px;
     max-width: 100%;
     height: auto;
     margin: 0 auto;
@@ -168,12 +178,13 @@ main{
     font-family: var(--font-body);
     font-size: 16px;
     text-align: center;
+    margin: 0;
 }
 
 .plant-dashboard h2{
     font-family: var(--font-heading);
-    font-size: 50px;
-    margin: 10px 0 20px;
+    font-size: 40px;
+    margin: 5px 0 10px;
 }
 
 
@@ -375,9 +386,15 @@ main{
     aspect-ratio: 1/1;
     max-width: 500px;
     width: 100%;
+    position: relative;
 
 }
 
+#status-image {
+    position: absolute;
+    bottom: -20px;
+    left: 260px;
+}
 .device-status img{
      width: 50%;
      height: auto;

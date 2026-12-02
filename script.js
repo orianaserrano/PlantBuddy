@@ -36,7 +36,7 @@ const moistureChart = new Chart(ctx, {
             text: "Soil Moisture (%)",
             color: "#103D27",
             font: {
-                family: "DM Mono"
+                family: "Bagel Fat One"
             }
         },
                 ticks: {
@@ -52,7 +52,7 @@ const moistureChart = new Chart(ctx, {
                 text: "Time",
                 color: "#103D27",
                 font: {
-                family: "DM Mono"
+                family: "Bagel Fat One"
         }
 },
                 ticks: {
@@ -155,4 +155,14 @@ waterNowButton.addEventListener("click", async function() {
         waterNowButton.textContent = "Water Now";
         waterNowButton.disabled = false;
     }
+
 });
+
+const hour = new Date().getHours();
+if (hour < 12) {
+    document.getElementById("greeting").textContent = "Good Morning, Myshka!";
+} else if (hour < 18) {
+    document.getElementById("greeting").textContent = "Good Afternoon, Myshka!";
+} else{
+    document.getElementById("greeting").textContent = "Good Evening, Myshka!";
+}
