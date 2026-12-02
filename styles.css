@@ -337,7 +337,28 @@ main{
     font-family: var(--font-body);
     border-bottom: 1px solid #D8D4CA;
     font-size: 14px;
+    display: flex;
+     align-items: center;
+    gap: 20px;
+    padding: 15px 0;
     
+}
+
+.activity-list li img {
+    width: 40px;
+    height: 40px;
+}
+
+.activity-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.activity-text h3,
+.activity-text p {
+    margin: 0;
 }
 
 .device-status{

@@ -16,6 +16,7 @@ async function getMoistureData(){
 
 
     document.getElementById("moisture-value").textContent = data.moisture + "%";
+    document.getElementById("moisture-update").textContent = "Soil moisture at " + data.moisture + "%";
 
     if (data.moisture<= 30){
     document.getElementById("moisture-status").textContent = "I'm thirsty!";
@@ -24,6 +25,8 @@ async function getMoistureData(){
 } else {
     document.getElementById("moisture-status").textContent = "I'm a little too wet!";
 }
+document.getElementById("status-check").textContent =
+document.getElementById("moisture-status").textContent;
 }catch(error){
     console.log("Connection failed:", error);
     document.getElementById("connection-status").textContent = "Disconnected";
@@ -32,15 +35,21 @@ async function getMoistureData(){
     document.getElementById("last-reading").textContent = "No readings yet";
     document.getElementById("moisture-value").textContent = "--%";
     document.getElementById("moisture-status").textContent = "Sensor unavailable";
+    document.getElementById("moisture-update").textContent = "Sensor unavailable";
+    document.getElementById("status-check").textContent = "Device offline";
 
 }
 }
 getMoistureData();
 setInterval(getMoistureData, 12000);
-document.getElementById("water-now").addEventListener("click", async function() {
+const waterNowButton = document.getElementById("water-now");
+waterNowButton.addEventListener("click", async function() {
+    waterNowButton.textContent = "Watering...";
+    waterNowButton.disabled = true;
     try {
         const response = await fetch("http://10.0.0.215/water", {
-            method: "POST"
+            method: "POST",
+            signal: AbortSignal.timeout(10000)
         });
 
         if (!response.ok) {
@@ -48,9 +57,13 @@ document.getElementById("water-now").addEventListener("click", async function() 
         }
 
         const data = await response.json();
-        console.log(data);
+        document.getElementById("last-watered").textContent =
+        "Completed at " + new Date().toLocaleTimeString();
 
     } catch (error) {
         console.log("Watering simulation failed:", error);
+    } finally {
+        waterNowButton.textContent = "Water Now";
+        waterNowButton.disabled = false;
     }
 });
