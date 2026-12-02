@@ -37,3 +37,20 @@ async function getMoistureData(){
 }
 getMoistureData();
 setInterval(getMoistureData, 12000);
+document.getElementById("water-now").addEventListener("click", async function() {
+    try {
+        const response = await fetch("http://10.0.0.215/water", {
+            method: "POST"
+        });
+
+        if (!response.ok) {
+            throw new Error("Watering request failed");
+        }
+
+        const data = await response.json();
+        console.log(data);
+
+    } catch (error) {
+        console.log("Watering simulation failed:", error);
+    }
+});
