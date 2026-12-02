@@ -1,6 +1,57 @@
 const APIurl = "http://10.0.0.215/moisture";
 let autoWatered = false;
+const ctx = document.getElementById("moisture-chart");
 
+const moistureChart = new Chart(ctx, {
+    type: "line",
+    data: {
+        labels: [],
+        datasets: [{
+            label: "Soil Moisture (%)",
+            data: [],
+            borderColor: "#103D27",
+            backgroundColor: "rgba(232, 232, 91, 0.55)",
+            borderWidth: 3,
+            pointBackgroundColor: "#E8E85B",
+            pointBorderColor: "#103D27",
+            pointRadius: 4,
+            tension: 0.3,
+            fill: true
+        }]
+    },
+    options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            display: false
+        }
+    },
+        scales: {
+            y: {
+                min: 0,
+                max: 100,
+                ticks: {
+                    color: "#103D27",
+                    font: {
+                        family: "DM Mono"
+                    }
+                }
+            },
+            x: {
+                ticks: {
+                    color: "#103D27",
+                    font: {
+                        family: "DM Mono"
+                    }
+                },
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+});
 
 async function getMoistureData(){
 
@@ -21,6 +72,14 @@ async function getMoistureData(){
 
     document.getElementById("moisture-value").textContent = data.moisture + "%";
     document.getElementById("moisture-update").textContent = "Soil moisture at " + data.moisture + "%";
+    
+    moistureChart.data.labels.push(new Date().toLocaleTimeString());
+    moistureChart.data.datasets[0].data.push(data.moisture);
+    if (moistureChart.data.labels.length > 10) {
+        moistureChart.data.labels.shift();
+        moistureChart.data.datasets[0].data.shift();
+    }
+    moistureChart.update();
 
     if (data.moisture<= 30){
     document.getElementById("moisture-status").textContent = "I'm thirsty!";
