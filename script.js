@@ -1,4 +1,6 @@
 const APIurl = "http://10.0.0.215/moisture";
+let autoWatered = false;
+
 
 async function getMoistureData(){
 
@@ -7,8 +9,10 @@ async function getMoistureData(){
         signal: AbortSignal.timeout(10000)
         });
         const data = await response.json();
-    
-    
+        const wateringMode = document.querySelector('input[name="watering-mode"]:checked').value;
+        console.log(wateringMode, data.moisture, autoWatered);
+
+
     document.getElementById("connection-status").textContent = "Connected";
     document.getElementById("connection-icon").src = "images/connection_status.png";
     document.getElementById("wifi-status").textContent = "Online";
@@ -27,6 +31,16 @@ async function getMoistureData(){
 }
 document.getElementById("status-check").textContent =
 document.getElementById("moisture-status").textContent;
+if (data.moisture > 30) {
+    autoWatered = false;
+}
+
+if (wateringMode === "auto" && data.moisture <= 30 &&
+    !autoWatered && !waterNowButton.disabled) {
+
+    autoWatered = true;
+    waterNowButton.click();
+}
 }catch(error){
     console.log("Connection failed:", error);
     document.getElementById("connection-status").textContent = "Disconnected";
